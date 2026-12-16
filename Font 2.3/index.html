@@ -1,0 +1,200 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <title>Examples / Basics / 4: Alphabet wave</title>
+        <link rel="stylesheet" href="assets/style.css" />
+    </head>
+    <body>
+        <header id="info">
+            <p class="title">Font 2.3</p>
+            <p class="title">Alphabet wave</p>
+            <p>Sofia Macrì, Viola Shillito</p>
+            <p>Dec 10, 2026</p>
+        </header>
+        <div class="stage">
+            <div class="frame">
+                <span class="crop tl"></span>
+                <span class="crop tr"></span>
+                <span class="crop bl"></span>
+                <span class="crop br"></span>
+                <div id="sheet">
+                    <canvas id="canvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const COLS = 8;
+            const ROWS = 10;
+            const LIGHT = 100;
+            const BOLD = 900;
+            const BLEED = 1.02;
+            const FONT = '"Unica Var"';
+            const BASE = 100;
+
+            const BAND = 6;
+            const SWEEP = 2.4;
+
+            const L_BAND = 3;
+            const L_SWEEP = 2.0;
+            const L_FILL = 0.8;
+
+            const ROW_DELAY = 0.035;
+            const SWITCH = 0.46;
+
+            const BG = { T: 0, i: 1 };
+
+            const SWITCH_T = (ROWS - 1) * ROW_DELAY + SWITCH;
+            const PHASES = [
+                { type: "wave", letter: "T", dur: SWEEP },
+                { type: "switch", from: "T", to: "i", dur: SWITCH_T },
+                { type: "wave", letter: "i", dur: L_SWEEP },
+                { type: "switch", from: "i", to: "T", dur: SWITCH_T }
+            ];
+            const CYCLE = PHASES.reduce(function (sum, p) { return sum + p.dur; }, 0);
+
+            const sheet = document.getElementById("sheet");
+            const canvas = document.getElementById("canvas");
+            const ctx = canvas.getContext("2d");
+
+            let W = 0, H = 0, dpr = 1;
+            let iBoldWidth = 1;
+
+            function resize() {
+                W = sheet.clientWidth;
+                H = sheet.clientHeight;
+                dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+            }
+
+            function glyph(letter, weight, alpha, x0, y0, cw, ch) {
+                if (alpha <= 0) return;
+                weight = Math.round(weight / 2) * 2;
+
+                ctx.font = weight + " " + BASE + "px " + FONT;
+                const m = ctx.measureText(letter);
+                const left = m.actualBoundingBoxLeft;
+                const right = m.actualBoundingBoxRight;
+                const ascent = m.actualBoundingBoxAscent;
+                const descent = m.actualBoundingBoxDescent;
+
+                const sy = (ch * BLEED) / (ascent + descent);
+                const sx = letter === "i"
+                    ? (cw * L_FILL) / iBoldWidth
+                    : (cw * BLEED) / (left + right);
+
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = BG[letter] ? "#000" : "#fff";
+                ctx.setTransform(dpr * sx, 0, 0, dpr * sy, dpr * (x0 + cw / 2), dpr * (y0 + ch / 2));
+                ctx.fillText(letter, -(right - left) / 2, (ascent - descent) / 2);
+            }
+
+            function smooth(a, b, x) {
+                const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+                return t * t * (3 - 2 * t);
+            }
+
+            function cellState(phase, t, r, c, p) {
+                if (phase.type === "wave") {
+                    let u;
+                    if (phase.letter === "T") {
+                        u = Math.abs(r + (COLS - 1 - c) - p) / BAND;
+                    } else {
+                        u = Math.abs(c - p) / L_BAND;
+                    }
+                    const v = u >= 1 ? 0 : 0.5 * (1 + Math.cos(Math.PI * u));
+                    return { bg: BG[phase.letter], a: 1, w: LIGHT + (BOLD - LIGHT) * v, from: phase.letter, to: phase.letter };
+                }
+
+                const q = Math.min(1, Math.max(0, (t - (ROWS - 1 - r) * ROW_DELAY) / SWITCH));
+                const qe = 0.5 - 0.5 * Math.cos(Math.PI * q);
+                const a = smooth(0.3, 0.7, qe);
+                return {
+                    bg: BG[phase.from] + (BG[phase.to] - BG[phase.from]) * a,
+                    a: a,
+                    w: LIGHT + (BOLD - LIGHT) * Math.sin(Math.PI * qe),
+                    from: phase.from,
+                    to: phase.to
+                };
+            }
+
+            function draw(time) {
+                const cw = W / COLS;
+                const ch = H / ROWS;
+
+                let t = time % CYCLE;
+                let phase = PHASES[0];
+                for (let i = 0; i < PHASES.length; i++) {
+                    phase = PHASES[i];
+                    if (t < phase.dur) break;
+                    t -= phase.dur;
+                }
+
+                let p = 0;
+                if (phase.type === "wave") {
+                    const isT = phase.letter === "T";
+                    const sweep = isT ? SWEEP : L_SWEEP;
+                    const band = isT ? BAND : L_BAND;
+                    const span = isT ? (ROWS - 1) + (COLS - 1) : COLS - 1;
+                    let f = Math.min(1, (t / sweep) % 1.0001);
+                    f = 0.5 * f + 0.5 * (0.5 - 0.5 * Math.cos(Math.PI * f));
+                    p = -band + f * (span + 2 * band);
+                }
+
+                const states = [];
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        states.push(cellState(phase, t, r, c, p));
+                    }
+                }
+
+                ctx.globalAlpha = 1;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        const g = Math.round(255 * states[r * COLS + c].bg);
+                        ctx.fillStyle = "rgb(" + g + "," + g + "," + g + ")";
+                        ctx.fillRect(c * cw - 0.5, r * ch - 0.5, cw + 1, ch + 1);
+                    }
+                }
+
+                ctx.textBaseline = "alphabetic";
+                ctx.textAlign = "left";
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        const s = states[r * COLS + c];
+                        if (s.from === s.to) {
+                            glyph(s.from, s.w, 1, c * cw, r * ch, cw, ch);
+                        } else {
+                            glyph(s.from, s.w, 1 - s.a, c * cw, r * ch, cw, ch);
+                            glyph(s.to, s.w, s.a, c * cw, r * ch, cw, ch);
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            function start() {
+                resize();
+
+                ctx.font = BOLD + " " + BASE + "px " + FONT;
+                const m = ctx.measureText("i");
+                iBoldWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+
+                new ResizeObserver(resize).observe(sheet);
+                requestAnimationFrame(function loop(now) {
+                    draw(now / 1000);
+                    requestAnimationFrame(loop);
+                });
+            }
+
+            Promise.all([
+                document.fonts.load(LIGHT + " " + BASE + "px " + FONT),
+                document.fonts.load(BOLD + " " + BASE + "px " + FONT)
+            ]).then(start, start);
+        </script>
+    </body>
+</html>
