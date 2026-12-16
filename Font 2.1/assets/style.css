@@ -1,0 +1,152 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  touch-action: none;
+  overflow: hidden; /* le lettere partono da fuori finestra: niente barre di scorrimento */
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+/* il foglio: container-type permette di scalare tutto con cqw/cqh */
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  color: #000000;
+  position: relative;
+  container-type: size;
+  overflow: hidden; /* le lettere si vedono solo dentro il foglio bianco */
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* la griglia 3 x 4: le linee sottili sono il "gap" su sfondo grigio */
+.grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1px;
+  padding: 1px;
+  background: #808080;
+}
+
+.cell {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* la lettera: z-index la tiene sopra le altre celle mentre si muove */
+.cell span {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-size: 15.8cqw;
+  line-height: 1;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  white-space: nowrap;
+}
+
+/* da dove entra ogni lettera: uno spostamento di una finestra intera la porta fuori vista */
+.from-top    { --x: 0px;    --y: -100vh; }
+.from-bottom { --x: 0px;    --y: 100vh; }
+.from-left   { --x: -100vw; --y: 0px; }
+.from-right  { --x: 100vw;  --y: 0px; }
+
+/* gli angoli del foglio */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}

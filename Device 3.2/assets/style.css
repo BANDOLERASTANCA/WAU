@@ -1,0 +1,154 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 5 colonne x 7 righe */
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 7 / 5));
+  max-height: 60vh;
+  aspect-ratio: 5 / 7;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 5 / 7));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+/* griglia */
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  font-variation-settings: "ital" 0, "wdth" 0, "wght" 300;
+}
+
+/* quadrati della griglia */
+.cell {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  color: #000;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* niente bordo doppio sul lato destro e in basso del foglio */
+.cell:nth-child(5n) {
+  border-right: 0;
+}
+
+.cell:nth-last-child(-n + 5) {
+  border-bottom: 0;
+}
+
+/* la lettera, grande circa metà del quadrato */
+.glyph {
+  font-size: 50cqw;
+  line-height: 1;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transition: font-variation-settings 0.5s ease;
+}
+
+/* con il rumore il quadrato si inverte e la lettera diventa black italic */
+.cell.loud {
+  background: #000;
+  color: #fff;
+  transition: none;
+}
+
+.cell.loud .glyph {
+  font-variation-settings: "ital" 1, "wdth" 0, "wght" 900;
+  transition: none;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}

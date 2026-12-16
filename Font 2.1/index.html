@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Font 1.1: Cuoricino Specimen</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Font 2.1</p>
+			<p class="title"> Cuoricino </p>
+			<p>Sofia Macrí, Viola Shillito</p>
+			<p>Dec 10, 2026</p>
+		</header>
+
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+
+				<div id="sheet">
+					<div class="grid">
+						<!-- 1. riga: U n _ (--i è l'ordine d'ingresso, from-* la direzione) -->
+						<div class="cell from-top" style="--i:0"><span>U</span></div>
+						<div class="cell from-top" style="--i:1"><span>n</span></div>
+						<div class="cell"></div>
+
+						<!-- 2. riga: _ i c -->
+						<div class="cell"></div>
+						<div class="cell from-left" style="--i:2"><span>i</span></div>
+						<div class="cell from-right" style="--i:3"><span>c</span></div>
+
+						<!-- 3. riga: <3 _ a -->
+						<div class="cell from-left" style="--i:7"><span>&lt;3</span></div>
+						<div class="cell"></div>
+						<div class="cell from-right" style="--i:4"><span>a</span></div>
+
+						<!-- 4. riga: _ 7 7 -->
+						<div class="cell"></div>
+						<div class="cell from-bottom" style="--i:5"><span>7</span></div>
+						<div class="cell from-bottom" style="--i:6"><span>7</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// Ogni lettera ha una sola animazione in loop: entra, pulsa, cade (tutte insieme), pausa.
+			// Tempi in ms. L'ordine e la direzione d'ingresso stanno nell'HTML (--i, from-*).
+
+			const ENTER = 1000; // durata dell'ingresso di una lettera
+			const STEP = 550; // distanza tra l'ingresso di una lettera e la successiva
+			const ENTER_EASING = "cubic-bezier(0.3, 1.2, 0.5, 1)"; // si assesta con un leggerissimo rimbalzo
+
+			const PULSES = 3; // quante volte pulsano
+			const PULSE = 800; // durata di una pulsazione (a riposo -> extra black -> a riposo)
+			const PULSE_WAIT = 250; // attesa dopo l'arrivo dell'ultima lettera
+			const WEIGHT = { rest: 400, peak: 900 }; // peso a riposo e extra black
+			const SCALE = { rest: 1, peak: 1.2 }; // grandezza a riposo e in pulsazione
+
+			const FALL = 750; // durata della caduta (tutte le lettere insieme)
+			const FALL_WAIT = 300; // attesa tra l'ultima pulsazione e la caduta
+			const FALL_EASING = "cubic-bezier(0.55, 0, 1, 0.45)"; // parte piano e accelera, come la gravità
+			const LOOP_WAIT = 700; // griglia vuota prima di ricominciare
+
+			const letters = [...document.querySelectorAll(".cell span")];
+			const last = letters.length - 1;
+
+			// i momenti della sequenza, uguali per tutte le lettere (tranne l'ingresso)
+			const pulseStart = last * STEP + ENTER + PULSE_WAIT;
+			const fallStart = pulseStart + PULSES * PULSE + FALL_WAIT;
+			const cycle = fallStart + FALL + LOOP_WAIT;
+
+			// una "posa" della lettera: posizione, grandezza e peso del font variabile
+			const pose = (x, y, scale, weight) => ({
+				transform: `translate(${x}, ${y}) scale(${scale})`,
+				fontWeight: weight,
+				fontVariationSettings: `"wght" ${weight}`,
+			});
+
+			function play() {
+				const animations = letters.map((el) => {
+					const style = getComputedStyle(el.parentElement);
+					const var_ = (name) => style.getPropertyValue(name).trim();
+					const enter = Number(var_("--i")) * STEP;
+
+					const out = pose(var_("--x"), var_("--y"), SCALE.rest, WEIGHT.rest); // fuori dalla finestra
+					const home = pose("0px", "0px", SCALE.rest, WEIGHT.rest); // al suo posto
+					const peak = pose("0px", "0px", SCALE.peak, WEIGHT.peak); // pulsazione al massimo
+					const down = pose("0px", "100vh", SCALE.rest, WEIGHT.rest); // caduta fuori dalla finestra
+
+					const frames = [
+						[0, out],
+						[enter, out, ENTER_EASING],
+						[enter + ENTER, home],
+						[pulseStart, home, "ease-in-out"],
+					];
+					for (let i = 0; i < PULSES; i++) {
+						frames.push([pulseStart + (i + 0.5) * PULSE, peak, "ease-in-out"]);
+						frames.push([pulseStart + (i + 1) * PULSE, home, "ease-in-out"]);
+					}
+					frames.push([fallStart, home, FALL_EASING], [fallStart + FALL, down], [cycle, down]);
+
+					return el.animate(
+						frames.map(([time, state, easing]) => ({ ...state, offset: time / cycle, easing })),
+						{ duration: cycle, iterations: Infinity }
+					);
+				});
+
+				// un clic o un tocco: rivedi l'animazione dall'inizio
+				document.onpointerdown = () => animations.forEach((a) => (a.currentTime = 0));
+			}
+
+			document.fonts.ready.then(play);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Device 3.1: Unica77</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Device 3.1</p>
+			<p class="title">Unica77</p>
+			<p>Sofia Macrí, Viola Shillito</p>
+			<p>Dec 10, 2026</p>
+			<p id="value">Index X: -</p>
+		</header>
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+				<div id="sheet">
+
+					<div class="row row1">
+						<span>U</span><span>n</span><span>i</span><span>c</span><span>a</span><span>7</span><span>7</span>
+					</div>
+
+					<div class="row row2">
+						<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+					</div>
+
+					<div class="row row3">
+						<span>a</span><span>A</span><span>,</span><span>b</span><span>B</span><span>,</span><span>c</span><span>C</span>
+					</div>
+
+					<div class="row row4">
+						<span id="big">Unica77</span>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<div id="cam">
+			<video id="webcam" autoplay muted playsinline></video>
+			<canvas id="overlay"></canvas>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.0"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

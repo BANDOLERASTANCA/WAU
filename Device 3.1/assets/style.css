@@ -1,0 +1,160 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal italic;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* il foglio (proporzione 7:10) si adatta sia all'altezza sia alla larghezza
+   della finestra: prende il valore più piccolo dei due */
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  height: min(60dvh, calc((100vw - 80px) * 10 / 7));
+  aspect-ratio: 7 / 10;
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #000;
+  position: relative;
+  overflow: hidden;
+  /* il foglio diventa un "container": 1cqw = 1% della larghezza del foglio,
+     così il testo scala con il foglio e non con la finestra */
+  container-type: inline-size;
+}
+
+/* i 4 rettangoli dentro il foglio (ciascuno alto il 25% = 3 quadrati su 12) */
+.row {
+  width: 100%;
+  height: 25%;
+  background: #fff;
+  color: #000;
+  border-bottom: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.row4 {
+  border-bottom: none;
+}
+
+.row span {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26cqw;
+  line-height: 100%;
+  font-variation-settings: "ital" 0, "wdth" 0, "wght" 100;
+}
+
+.row2 span {
+  font-variation-settings: "ital" 0, "wdth" 0, "wght" 400;
+}
+
+#big {
+  font-size: 26cqw;
+  font-variation-settings: "ital" 0, "wdth" 0, "wght" 500;
+}
+
+/* anteprima della webcam con overlay, specchiata */
+#cam {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: clamp(110px, 22vw, 240px);
+  transform: scaleX(-1);
+}
+
+#cam video,
+#cam canvas {
+  display: block;
+  width: 100%;
+}
+
+#cam canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
