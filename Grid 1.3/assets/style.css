@@ -1,0 +1,241 @@
+* {
+  font: 11px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #ddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, 42vh);
+    height: auto;
+  }
+}
+
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid #8a8a8a;
+  pointer-events: none;
+}
+
+.tl {
+  left: -14px;
+  top: -18px;
+  border-width: 0 1px 1px 0;
+}
+
+.tr {
+  right: -14px;
+  top: -18px;
+  border-width: 0 0 1px 1px;
+}
+
+.bl {
+  left: -14px;
+  bottom: -18px;
+  border-width: 1px 1px 0 0;
+}
+
+.br {
+  right: -14px;
+  bottom: -18px;
+  border-width: 1px 0 0 1px;
+}
+
+
+#sheet {
+  position: relative;
+  height: 100%;
+  background: #000;
+  outline: 1px solid #8a8a8a;
+  outline-offset: -1px;
+}
+
+.v,
+.h {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff, #fff) no-repeat;
+  will-change: translate;
+  animation: 12s infinite cubic-bezier(.37, 0, .63, 1);
+}
+
+.v {
+  background-size: 1px 100%;
+}
+
+.h {
+  background-size: 100% 1px;
+}
+
+
+.v1 { animation-name: v1; }
+.v2 { animation-name: v2; }
+.v3 { animation-name: v3; }
+.v4 { animation-name: v4; }
+.v5 { animation-name: v5; }
+.v6 { animation-name: v6; }
+.v7 { animation-name: v7; }
+
+.h1 { animation-name: h1; }
+.h2 { animation-name: h2; }
+.h3 { animation-name: h3; }
+.h4 { animation-name: h4; }
+.h5 { animation-name: h5; }
+.h6 { animation-name: h6; }
+.h7 { animation-name: h7; }
+.h8 { animation-name: h8; }
+.h9 { animation-name: h9; }
+
+
+@keyframes v1 {
+  0%, 5.1%      { translate: 38.75%; }
+  37.2%, 42.8%  { translate: 12.5%; }
+  47.9%, 89.2%  { translate: 0; }
+  97.9%, 100%   { translate: 38.75%; }
+}
+
+@keyframes v2 {
+  0%, 5.1%      { translate: 42.5%; }
+  37.2%, 45.4%  { translate: 25%; }
+  53.1%, 89.2%  { translate: 3.75%; }
+  97.9%, 100%   { translate: 42.5%; }
+}
+
+@keyframes v3 {
+  0%, 5.1%      { translate: 46.25%; }
+  37.2%, 47.9%  { translate: 37.5%; }
+  58%, 89.2%    { translate: 7.5%; }
+  97.9%, 100%   { translate: 46.25%; }
+}
+
+@keyframes v4 {
+  0%, 5.1%      { translate: 50%; }
+  37.2%, 50.3%  { translate: 50%; }
+  62.6%, 89.2%  { translate: 11.25%; }
+  97.9%, 100%   { translate: 50%; }
+}
+
+@keyframes v5 {
+  0%, 5.1%      { translate: 53.75%; }
+  37.2%, 52.7%  { translate: 62.5%; }
+  67.1%, 89.2%  { translate: 15%; }
+  97.9%, 100%   { translate: 53.75%; }
+}
+
+@keyframes v6 {
+  0%, 5.1%      { translate: 57.5%; }
+  37.2%, 55%    { translate: 75%; }
+  71.4%, 89.2%  { translate: 18.75%; }
+  97.9%, 100%   { translate: 57.5%; }
+}
+
+@keyframes v7 {
+  0%, 5.1%      { translate: 61.25%; }
+  37.2%, 57.2%  { translate: 87.5%; }
+  75.5%, 89.2%  { translate: 22.5%; }
+  97.9%, 100%   { translate: 61.25%; }
+}
+
+
+@keyframes h1 {
+  0%, 5.1%      { translate: 0 39.5%; }
+  37.2%, 61.6%  { translate: 0 10%; }
+  83.5%, 89.2%  { translate: 0 78.75%; }
+  97.9%, 100%   { translate: 0 39.5%; }
+}
+
+@keyframes h2 {
+  0%, 5.1%      { translate: 0 42.125%; }
+  37.2%, 59.4%  { translate: 0 20%; }
+  79.6%, 89.2%  { translate: 0 81.375%; }
+  97.9%, 100%   { translate: 0 42.125%; }
+}
+
+@keyframes h3 {
+  0%, 5.1%      { translate: 0 44.75%; }
+  37.2%, 57.2%  { translate: 0 30%; }
+  75.5%, 89.2%  { translate: 0 84%; }
+  97.9%, 100%   { translate: 0 44.75%; }
+}
+
+@keyframes h4 {
+  0%, 5.1%      { translate: 0 47.375%; }
+  37.2%, 55%    { translate: 0 40%; }
+  71.4%, 89.2%  { translate: 0 86.625%; }
+  97.9%, 100%   { translate: 0 47.375%; }
+}
+
+@keyframes h5 {
+  0%, 5.1%      { translate: 0 50%; }
+  37.2%, 52.7%  { translate: 0 50%; }
+  67.1%, 89.2%  { translate: 0 89.25%; }
+  97.9%, 100%   { translate: 0 50%; }
+}
+
+@keyframes h6 {
+  0%, 5.1%      { translate: 0 52.625%; }
+  37.2%, 50.3%  { translate: 0 60%; }
+  62.6%, 89.2%  { translate: 0 91.875%; }
+  97.9%, 100%   { translate: 0 52.625%; }
+}
+
+@keyframes h7 {
+  0%, 5.1%      { translate: 0 55.25%; }
+  37.2%, 47.9%  { translate: 0 70%; }
+  58%, 89.2%    { translate: 0 94.5%; }
+  97.9%, 100%   { translate: 0 55.25%; }
+}
+
+@keyframes h8 {
+  0%, 5.1%      { translate: 0 57.875%; }
+  37.2%, 45.4%  { translate: 0 80%; }
+  53.1%, 89.2%  { translate: 0 97.125%; }
+  97.9%, 100%   { translate: 0 57.875%; }
+}
+
+@keyframes h9 {
+  0%, 5.1%      { translate: 0 60.5%; }
+  37.2%, 42.8%  { translate: 0 90%; }
+  47.9%, 89.2%  { translate: 0 99.75%; }
+  97.9%, 100%   { translate: 0 60.5%; }
+}
